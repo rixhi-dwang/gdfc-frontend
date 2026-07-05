@@ -1,12 +1,12 @@
 /* GDFC - Futuristic Space Flight HUD Design System */
 
 :root {
-    --bg-color: #020208;
-    --panel-bg: rgba(6, 6, 20, 0.65);
+    --bg-color: #04050a;
+    --panel-bg: rgba(9, 11, 26, 0.7);
     --panel-border: rgba(0, 240, 255, 0.25);
     --panel-border-glow: rgba(0, 240, 255, 0.1);
     
-    --color-cyan: #00f0ff;
+    --color-cyan: #00e5ff;
     --color-cyan-glow: rgba(0, 240, 255, 0.4);
     --color-orange: #ff5b00;
     --color-orange-glow: rgba(255, 91, 0, 0.4);
@@ -182,10 +182,17 @@ body {
     box-shadow: 0 0 15px var(--panel-border-glow), inset 0 0 10px var(--panel-border-glow);
     border-radius: 8px;
     position: relative;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.hud-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px var(--panel-border-glow), inset 0 0 15px var(--panel-border-glow);
 }
 
 /* Panel decorative corners */
@@ -1013,4 +1020,49 @@ body {
         border-color: rgba(255, 91, 0, 0.25);
         box-shadow: inset 0 0 15px rgba(255, 91, 0, 0.05);
     }
+}
+.prediction-result {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--color-cyan);
+    color: var(--color-cyan);
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.05), rgba(0, 229, 255, 0.15) 50%, rgba(0, 229, 255, 0.05));
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+    text-align: center;
+    border-radius: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px var(--color-cyan-glow);
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.1);
+}
+.prediction-result::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: scan 3s infinite linear;
+}
+@keyframes scan {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+.prediction-result[data-status='error'] {
+    border-color: var(--color-orange);
+    color: var(--color-orange);
+    background: rgba(255, 51, 0, 0.1);
+    text-shadow: 0 0 8px var(--color-orange-glow);
+    box-shadow: inset 0 0 15px rgba(255, 51, 0, 0.15);
+}
+.prediction-result[data-status='anomaly'] {
+    border-color: #ff003c;
+    color: #ff003c;
+    background: rgba(255, 0, 60, 0.15);
+    text-shadow: 0 0 10px rgba(255, 0, 60, 0.6);
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.3), inset 0 0 20px rgba(255, 0, 60, 0.2);
+    animation: flash-border 0.8s infinite alternate;
 }
